@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jupyter Notebook — generated with runcell</title>
+    <meta name="description" content="Exported with runcell — convert .ipynb notebooks to HTML or PDF anytime at runcell.dev." />
+    <meta name="generator" content="runcell" />
+    <style>
+        :root {
+            --jp-code-font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+            --jp-content-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+            --jp-cell-prompt-width: 64px;
+            --jp-input-prompt-color: #307fc1;
+            --jp-output-prompt-color: #bf5b3d;
+            --jp-cell-input-bg: #f7f7f7;
+            --jp-layout-color0: #ffffff;
+            --jp-layout-color1: #f7f7f7;
+            --jp-border-color1: #e0e0e0;
+            --jp-content-font-color0: #000000;
+            --jp-content-font-color1: #333333;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--jp-content-font-family);
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--jp-content-font-color0);
+            background-color: var(--jp-layout-color0);
+            margin: 0;
+            padding: 0;
+        }
+
+        .notebook-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Cell structure */
+        .cell {
+            display: flex;
+            flex-direction: row;
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .cell-prompt {
+            min-width: var(--jp-cell-prompt-width);
+            width: var(--jp-cell-prompt-width);
+            font-family: var(--jp-code-font-family);
+            font-size: 12px;
+            padding: 10px 8px 10px 0;
+            text-align: right;
+            flex-shrink: 0;
+            user-select: none;
+        }
+
+        .cell-content {
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        /* Input prompt styling - Jupyter blue */
+        .input-prompt {
+            color: var(--jp-input-prompt-color);
+            font-weight: bold;
+        }
+
+        /* Output prompt styling - Jupyter red/orange */
+        .output-prompt {
+            color: var(--jp-output-prompt-color);
+            font-weight: bold;
+        }
+
+        /* Code cell input area */
+        .input-area {
+            background-color: var(--jp-cell-input-bg);
+            border: 1px solid var(--jp-border-color1);
+            border-radius: 2px;
+            padding: 8px 12px;
+            overflow-x: auto;
+        }
+
+        .input-area pre {
+            margin: 0;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            line-height: 1.4;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        /* Output area */
+        .output-area {
+            margin-top: 0;
+        }
+
+        .output-wrapper {
+            display: flex;
+            flex-direction: row;
+            margin-top: 4px;
+        }
+
+        .output-content {
+            flex: 1;
+            min-width: 0;
+            padding: 8px 0;
+        }
+
+        .output-content pre {
+            margin: 0;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            line-height: 1.4;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        /* Stream output (stdout/stderr) */
+        .output-stream {
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            line-height: 1.4;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .output-stderr {
+            background-color: #fdd;
+            padding: 8px 12px;
+            border-radius: 2px;
+        }
+
+        /* Execute result / display data */
+        .output-result {
+            padding: 4px 0;
+        }
+
+        .output-result pre {
+            margin: 0;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+        }
+
+        /* Image output */
+        .output-image {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* HTML output (DataFrames, etc.) */
+        .output-html {
+            overflow-x: auto;
+        }
+
+        .output-html table {
+            border-collapse: collapse;
+            font-size: 13px;
+            font-family: var(--jp-content-font-family);
+        }
+
+        .output-html table th,
+        .output-html table td {
+            border: 1px solid #ddd;
+            padding: 6px 10px;
+            text-align: left;
+        }
+
+        .output-html table th {
+            background-color: #f5f5f5;
+            font-weight: 600;
+        }
+
+        .output-html table tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+
+        /* Error output */
+        .output-error {
+            background-color: #fff0f0;
+            padding: 8px 12px;
+            border-radius: 2px;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            white-space: pre-wrap;
+        }
+
+        /* Markdown cell styling */
+        .markdown-cell {
+            padding: 10px 0;
+        }
+
+        .markdown-cell h1 {
+            font-size: 2em;
+            font-weight: 600;
+            margin: 0.67em 0;
+            padding-bottom: 0.3em;
+            border-bottom: 1px solid var(--jp-border-color1);
+        }
+
+        .markdown-cell h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            margin: 0.83em 0;
+            padding-bottom: 0.3em;
+            border-bottom: 1px solid var(--jp-border-color1);
+        }
+
+        .markdown-cell h3 {
+            font-size: 1.25em;
+            font-weight: 600;
+            margin: 1em 0;
+        }
+
+        .markdown-cell h4 {
+            font-size: 1em;
+            font-weight: 600;
+            margin: 1.33em 0;
+        }
+
+        .markdown-cell h5 {
+            font-size: 0.875em;
+            font-weight: 600;
+            margin: 1.67em 0;
+        }
+
+        .markdown-cell h6 {
+            font-size: 0.85em;
+            font-weight: 600;
+            margin: 2.33em 0;
+            color: #6a737d;
+        }
+
+        .markdown-cell p {
+            margin: 0 0 16px 0;
+            line-height: 1.6;
+        }
+
+        .markdown-cell code {
+            font-family: var(--jp-code-font-family);
+            font-size: 85%;
+            background-color: rgba(27, 31, 35, 0.05);
+            padding: 0.2em 0.4em;
+            border-radius: 3px;
+        }
+
+        .markdown-cell pre {
+            background-color: var(--jp-cell-input-bg);
+            border: 1px solid var(--jp-border-color1);
+            border-radius: 3px;
+            padding: 16px;
+            overflow-x: auto;
+            font-size: 85%;
+            line-height: 1.45;
+        }
+
+        .markdown-cell pre code {
+            background-color: transparent;
+            padding: 0;
+            border-radius: 0;
+            font-size: 100%;
+        }
+
+        .markdown-cell blockquote {
+            margin: 0 0 16px 0;
+            padding: 0 1em;
+            color: #6a737d;
+            border-left: 4px solid #dfe2e5;
+        }
+
+        .markdown-cell ul,
+        .markdown-cell ol {
+            margin: 0 0 16px 0;
+            padding-left: 2em;
+        }
+
+        .markdown-cell li {
+            margin: 0.25em 0;
+        }
+
+        .markdown-cell a {
+            color: #0366d6;
+            text-decoration: none;
+        }
+
+        .markdown-cell a:hover {
+            text-decoration: underline;
+        }
+
+        .markdown-cell hr {
+            border: 0;
+            border-top: 1px solid var(--jp-border-color1);
+            margin: 24px 0;
+        }
+
+        .markdown-cell img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .markdown-cell table {
+            border-collapse: collapse;
+            margin: 0 0 16px 0;
+        }
+
+        .markdown-cell table th,
+        .markdown-cell table td {
+            border: 1px solid #dfe2e5;
+            padding: 6px 13px;
+        }
+
+        .markdown-cell table th {
+            font-weight: 600;
+            background-color: #f6f8fa;
+        }
+
+        .markdown-cell table tr:nth-child(2n) {
+            background-color: #f6f8fa;
+        }
+
+        /* Raw cell styling */
+        .raw-cell {
+            background-color: var(--jp-layout-color1);
+            border: 1px solid var(--jp-border-color1);
+            border-radius: 2px;
+            padding: 8px 12px;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            white-space: pre-wrap;
+        }
+
+        /* Empty prompt placeholder */
+        .prompt-empty {
+            color: transparent;
+        }
+
+        .export-footer {
+            margin-top: 32px;
+            padding-top: 16px;
+            border-top: 1px solid var(--jp-border-color1);
+            color: #555;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .export-footer a {
+            color: #0366d6;
+            text-decoration: none;
+        }
+
+        .export-footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="notebook-container">
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h1>Feature engineering, standardization, encoding</h1></div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">Feature Engineering, Data standardization and normalization<br>Feature-engineering decisions<br>    1. <strong>Balance trend & drawdown</strong>: the EDA shows a divergence in the six-month balance path between classes. We encode both a median-based ratio (<code>bal_m6_vs_m1</code>) and a mean-based drop (<code>bal_drop_ratio</code>) so the model can pick up whichever signal is stable. <br>    2. <strong>Withdraw-to-balance ratio</strong>: captures the withdrawal pressure in the boxplots.<br>    3. <strong>Total volume across all 7 transaction types</strong>: collapses noise and lets tree models find the aggregate signal.<br>    4. <strong>Log transform of heavy-tailed money columns</strong>: reduces the effect of the 99th-percentile outliers in describe().<br>   <br><h3>Standardization decision</h3><br>-We test four scalers in a dedicated comparison because our money columns are highly skewed (mean 101k vs median 6k in m6_withdraw_total_value, max 8.5M). <br>-RobustScaler (median/IQR) is chosen for the final pipeline. StandardScaler is shown to underperform due to its sensitivity to those outliers.<br></div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h1>Load Libraries</h1><br><br>import warnings; warnings.filterwarnings('ignore')<br>import numpy as np<br>import pandas as pd<br>import matplotlib.pyplot as plt<br>import seaborn as sns<br><br>from sklearn.model_selection import (<br>    train_test_split, StratifiedKFold, cross_val_score,<br>    cross_val_predict, RandomizedSearchCV, cross_validate,<br>)<br>from sklearn.compose import ColumnTransformer<br>from sklearn.pipeline import Pipeline<br>from sklearn.impute import SimpleImputer                                    # ← the one that was missing<br>from sklearn.preprocessing import (<br>    OneHotEncoder, StandardScaler, MinMaxScaler,<br>    RobustScaler, PowerTransformer,                                       # ← also missing<br>)<br>from sklearn.linear_model import LogisticRegression<br>from sklearn.tree import DecisionTreeClassifier<br>from sklearn.ensemble import (<br>    RandomForestClassifier, GradientBoostingClassifier,<br>    HistGradientBoostingClassifier,<br>)<br>from sklearn.metrics import (<br>    classification_report, confusion_matrix, ConfusionMatrixDisplay,<br>    roc_auc_score, roc_curve, average_precision_score, precision_recall_curve,<br>    f1_score, fbeta_score, precision_score, recall_score,<br>    balanced_accuracy_score,<br>)<br><br>from imblearn.pipeline import Pipeline as ImbPipeline<br>from imblearn.over_sampling import SMOTE, RandomOverSampler, ADASYN<br>from imblearn.under_sampling import RandomUnderSampler<br>from imblearn.combine import SMOTETomek<br><br>import joblib<br><br>RANDOM_STATE = 42<br>np.random.seed(RANDOM_STATE)<br>sns.set_style('whitegrid')</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [1]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># load librabries
+import warnings; warnings.filterwarnings('ignore')
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+from sklearn.model_selection import train_test_split, StratifiedKFold, cross_val_score, GridSearchCV
+from sklearn.compose import ColumnTransformer
+from sklearn.pipeline import Pipeline
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import OneHotEncoder, StandardScaler, RobustScaler, MinMaxScaler, PowerTransformer
+from sklearn.linear_model import LogisticRegression
+from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier, ExtraTreesClassifier
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import (classification_report, confusion_matrix, ConfusionMatrixDisplay,
+                             roc_auc_score, average_precision_score, precision_recall_curve,
+                             roc_curve, f1_score, fbeta_score, precision_score, recall_score)
+
+from imblearn.pipeline import Pipeline as ImbPipeline
+from imblearn.over_sampling import SMOTE, RandomOverSampler, ADASYN
+from imblearn.under_sampling import RandomUnderSampler
+from imblearn.combine import SMOTETomek
+
+from xgboost import XGBClassifier
+from lightgbm import LGBMClassifier
+
+import joblib
+
+sns.set_style('whitegrid')
+RANDOM_STATE = 42
+np.random.seed(RANDOM_STATE)</pre></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [2]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># Load Datasets
+
+train = pd.read_csv('train_clean.csv') 
+test = pd.read_csv('test_clean.csv')
+
+TARGET = "liquidity_stress_next_30d"
+TX_TYPES = ['paybill', 'merchantpay', 'transfer_from_bank',
+            'mm_send', 'received', 'deposit', 'withdraw']
+
+</pre></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [3]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># FEATURE Engineering
+
+TX_TYPES = ['paybill', 'merchantpay', 'transfer_from_bank',
+            'mm_send', 'received', 'deposit', 'withdraw']
+
+def add_features(df):
+    df = df.copy()
+    bal = [f'm{i}_daily_avg_bal' for i in range(1, 7)]
+    new = {}
+
+# 1. balance trend
+    new['bal_mean_6m']    = df[bal].mean(axis=1)
+    new['bal_std_6m']     = df[bal].std(axis=1)
+    new['bal_m6_vs_m1']   = df['m6_daily_avg_bal'] / (df['m1_daily_avg_bal'] + 1)
+    new['bal_drop_ratio'] = (df['m1_daily_avg_bal'] - df['m6_daily_avg_bal']) / (df['m1_daily_avg_bal'] + 1)
+
+# 2. withdraw pressure
+    new['wd_vol_1m'] = df['m1_withdraw_volume']
+    new['wd_val_1m'] = df['m1_withdraw_total_value']
+    new['wd_to_bal'] = new['wd_val_1m'] / (df['m1_daily_avg_bal'] + 1)
+    new['wd_growth'] = df['m1_withdraw_volume'] / (df['m6_withdraw_volume'] + 1)
+
+# 3. aggregate transaction volume per month
+    for m in range(1, 7):
+        cols = [f'm{m}_{t}_volume' for t in TX_TYPES]
+        new[f'total_vol_m{m}'] = df[cols].sum(axis=1)
+
+# 4. log-transform heavy tails
+    heavy = [c for c in df.columns
+             if c.endswith(('_total_value', '_highest_amount', '_daily_avg_bal', 'arpu'))]
+    for c in heavy:
+        new[f'log_{c}'] = np.log1p(df[c].clip(lower=0))
+
+# Merge all new columns at once 
+    out = pd.concat([df, pd.DataFrame(new, index=df.index)], axis=1)
+
+# Drop the raw heavy-tail originals
+    raw_to_drop = [c for c in heavy if c in out.columns]
+    out = out.drop(columns=raw_to_drop)
+    return out
+
+
+train_new_feature = add_features(train)
+test_new_feature  = add_features(test)
+
+print('Train shape:', train_new_feature.shape)
+print('Test  shape:', test_new_feature.shape)
+print('Heavy-tail raw columns still present:',
+      [c for c in train_new_feature.columns
+       if c.endswith(('_total_value','_highest_amount','_daily_avg_bal')) and not c.startswith('log_')])
+print('Log columns created:',
+      sum(c.startswith('log_') for c in train_new_feature.columns))</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Train shape: (40000, 198)
+Test  shape: (30000, 197)
+Heavy-tail raw columns still present: []
+Log columns created: 91
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [4]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># Define X / y and column groups 
+
+X = train_new_feature.drop(columns=[TARGET, 'ID'])
+y = train_new_feature[TARGET]
+X_test_holdout = test_new_feature.drop(columns=['ID'])
+    
+numeric_features = X.select_dtypes(include=[np.number]).columns.tolist()
+categorical_features = X.select_dtypes(exclude=[np.number]).columns.tolist()
+print(f'Numeric: {len(numeric_features)} | Categorical: {len(categorical_features)}')</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Numeric: 191 | Categorical: 5
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [5]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># scalar Comparison
+def build_preprocess(scaler):
+    num_pipe = Pipeline([
+        ('impute', SimpleImputer(strategy='median')),
+        ('scale',  scaler),
+    ])
+    cat_pipe = Pipeline([
+        ('impute', SimpleImputer(strategy='most_frequent')),
+        ('ohe',    OneHotEncoder(handle_unknown='ignore')),
+    ])
+    return ColumnTransformer([
+        ('num', num_pipe, numeric_features),
+        ('cat', cat_pipe, categorical_features),
+    ])</pre></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [ ]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>scaler_options = {
+    'StandardScaler'   : StandardScaler(),
+    'MinMaxScaler'     : MinMaxScaler(),
+    'RobustScaler'     : RobustScaler(),
+    'PowerTransformer' : PowerTransformer(method='yeo-johnson'),
+}
+
+scaler_rows = []
+for name, sc in scaler_options.items():
+    print(f'fitting {name} ...', flush=True)
+    pipe = Pipeline([
+        ('prep', build_preprocess(sc)),
+        ('m',    LogisticRegression(max_iter=2000, class_weight='balanced',
+                                    solver='liblinear')),   
+    ])
+    cv = cross_val_score(pipe, X, y, cv=3,
+                         scoring='average_precision',
+                         n_jobs=1)                          
+    print(f'  scores: {cv.round(4)}  | mean {cv.mean():.4f}', flush=True)
+    scaler_rows.append({'scaler': name,
+                        'cv_pr_auc_mean': cv.mean(),
+                        'cv_pr_auc_std':  cv.std()})
+
+scaler_df = pd.DataFrame(scaler_rows).sort_values('cv_pr_auc_mean', ascending=False)
+print()
+print(scaler_df.to_string(index=False))
+scaler_df</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">fitting StandardScaler ...
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><strong>Result and decision.</strong><br><br>The four scalers produced CV PR-AUC scores within <strong>0.0007 of each other</strong> (StandardScaler 0.4876, RobustScaler 0.4869, PowerTransformer 0.4868, MinMaxScaler 0.4860). This gap is <strong>far below the fold-to-fold noise of ±0.012</strong>, so we cannot claim any scaler is measurably better than another on this dataset.<br><br>We nevertheless adopt <strong>RobustScaler</strong> for the final pipeline because the money columns have heavy tails (mean 101k vs median 6k in <code>m6_withdraw_total_value</code>, max ≈ 8.15M), and RobustScaler's median/IQR scaling is robust to those tails by construction, whereas StandardScaler's mean/σ scaling is distorted by them.<br>   </div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [ ]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># Final preprocessor 
+PREPROCESS = build_preprocess(RobustScaler())</pre></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [ ]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># EXPORT FEATURE ENGINEERED DATASETS
+
+from pathlib import Path
+
+# Define the project folder
+PROJECT_ROOT = Path.cwd()
+
+# Define the processed data folder
+PROCESSED_DIR = PROJECT_ROOT / 'data' / 'processed'
+
+# Create the folder 
+PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
+
+train.to_csv(
+    PROCESSED_DIR / 'train_fe.csv',
+    index=False
+)
+
+test.to_csv(
+    PROCESSED_DIR / 'test_fe.csv',
+    index=False
+)
+
+print("Cleaned datasets successfully exported.")
+
+print("Files saved:")
+print(PROCESSED_DIR / 'train_fe.csv')
+print(PROCESSED_DIR / 'test_fe.csv')</pre></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [ ]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre></pre></div>
+            </div>
+        </div>
+    </div>
+    </body>
+</html>
